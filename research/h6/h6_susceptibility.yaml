@@ -1,0 +1,57 @@
+h6:
+  design_status: "exploratory_post_confirmatory_extension_v2_feasibility_corrected"
+  question: "Does unresolved structural hysteresis act as a latent state variable that changes the equity network's susceptibility to the next volatility shock?"
+
+  # IMPORTANT: H5 remains unchanged and NOT SUPPORTED. H6 is a new, post-confirmatory extension.
+  alpha: 0.05
+  seed: 20260816
+
+  # H6-v2 PRIMARY scar C_k: causal trailing operator state at volatility recovery.
+  # V1 required 84 future calm sessions and left only 7/21 pairs. V2 was frozen
+  # after that feasibility failure and before any H6 coefficient was estimated.
+  recovery_normal_consecutive: 5
+  scar_block_size: 84
+
+  # Used only for the secondary C_pre_next clean-state analysis.
+  scar_normal_fraction_min: 0.80
+  scar_scan_step: 1
+
+  # Event-operator estimator: frozen to the H3/H4 event design.
+  baseline_blocks: 2
+  event_block_min_rows: 55
+
+  # PRIMARY outcome and hypothesis.
+  primary_predictor: "C_recovery"
+  primary_outcome: "D_shock_next"
+  primary_null: "beta_C_recovery = 0"
+  primary_question_test: "two_sided"
+  sensitization_secondary: "beta_C_recovery > 0"
+
+  # PRIMARY is deliberately parsimonious for pair-level small-n inference.
+  primary_controls:
+    - "deltaS_next"
+    - "log1p_sessions_recovery_to_next_peak"
+
+  # Extended controls are robustness only and can never rescue the primary.
+  extended_controls:
+    - "deltaS_next"
+    - "log1p_sessions_recovery_to_next_peak"
+    - "deltaS_previous"
+    - "pre_geometry_scale"
+
+  minimum_residual_df: 5
+
+  # Randomization preserves within-market temporal dependence better than arbitrary shuffling.
+  inference:
+    hc3: true
+    exact_within_market_circular_shift: true
+    monte_carlo_within_market_permutations: 50000
+    leave_one_market_out: true
+    leave_one_event_out: true
+
+  # SECONDARY: state immediately before the next shock; never allowed to rescue primary H6.
+  pre_next_state_secondary: true
+
+  # SECONDARY mechanism: directional memory of the deformation matrix.
+  directional_memory_secondary: true
+  directional_null: "actual next-shock alignment is no larger than within-market circular-shift pairings"

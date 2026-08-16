@@ -1,0 +1,98 @@
+global:
+  download_start: "2000-01-01"
+  download_end: null
+  study_end: null
+  download_chunk_size: 40
+  download_retries: 5
+  download_threads: 8
+  download_pause: 1.5
+
+  # Universe selection is frozen using calibration-period information only.
+  min_calibration_coverage: 0.95
+  max_assets: 180
+  min_assets: 20
+
+  # Range-based log-volatility -> rolling market residual -> causal z-score.
+  residual_window: 504
+  residual_min_obs: 378
+  z_window: 504
+  z_min_obs: 378
+  z_clip: 8.0
+  neutral_fill_max_gap: 3
+
+  # Stress S_t is one-sided and the event threshold is a rolling historical 99th percentile.
+  stress_lookback: 504
+  stress_min_obs: 378
+  event_threshold_lookback: 1260
+  event_threshold_min_obs: 756
+  event_quantile: 0.99
+  event_refractory: 63
+  event_min_pre: 504
+  event_min_post: 378
+
+  # H1/H2/H5 multi-horizon operator. H3/H4 use a shorter subset so 63-day
+  # non-overlapping event blocks retain enough lagged pairs.
+  horizons: [1, 2, 5, 10, 21, 42]
+  event_horizons: [1, 5, 10, 21]
+  operator_window: 756
+  operator_min_rows: 350
+  rolling_step: 5
+
+  # Dimensionless ridge alpha; actual lambda = alpha * n_train because z_i have unit scale.
+  ridge_alpha_grid: [0.03, 0.10, 0.30, 1.0, 3.0, 10.0]
+  ridge_validation_size: 63
+  ridge_cv_anchors: 5
+
+  # PRIMARY H3/H4: mutually non-overlapping event-relative blocks.
+  event_core_assets: 60
+  event_block_size: 84
+  event_n_pre: 4
+  event_n_post: 6
+  event_baseline_blocks: 2
+  event_block_min_rows: 55
+
+  # H5: PRIMARY sample = every normal-stress rolling date after the first detected shock.
+  # No hard age cutoff is used for the primary test; shock recency is controlled in M0 and M1.
+  # A <=504-session recent-shock sample is reported as a robustness check.
+  fragility_horizon: 21
+  scar_recent_max_age: 504
+  oos_test_block: 40
+  oos_min_train: 120
+  oos_min_train_classification: 150
+  oos_min_predictions: 100
+  oos_min_class_predictions: 100
+  oos_min_class_train: 5
+  oos_min_class_oos: 5
+  oos_bootstrap_reps: 1000
+  oos_ridge_alpha: 10.0
+  oos_logit_C: 0.5
+
+  confirmatory_alpha: 0.05
+  make_plots: true
+  prefer_cuda: true
+
+markets:
+  US:
+    role: discovery
+    benchmark: "^GSPC"
+    calibration_start: "2005-01-01"
+    calibration_end: "2014-12-31"
+    study_start: "2015-01-01"
+    selection_method: dollar_volume
+
+  EUROPE:
+    role: external_validation
+    benchmark: "^STOXX"
+    calibration_start: "2005-01-01"
+    calibration_end: "2014-12-31"
+    study_start: "2015-01-01"
+    # No naive price*volume ranking across GBP/EUR/CHF/SEK.
+    selection_method: coverage
+
+  JAPAN:
+    role: locked_confirmatory
+    benchmark: "^N225"
+    calibration_start: "2005-01-01"
+    calibration_end: "2014-12-31"
+    study_start: "2015-01-01"
+    selection_method: dollar_volume

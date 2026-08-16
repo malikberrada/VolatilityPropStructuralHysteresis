@@ -1,0 +1,13 @@
+# Direct versions observed in the 16 Aug 2026 Windows/Python 3.12 installation logs.
+# This is a known-working direct-dependency snapshot, not a complete transitive pip freeze.
+numpy==2.5.2
+pandas==3.0.5
+scipy==1.18.0
+scikit-learn==1.9.0
+pyarrow==25.0.1
+PyYAML==6.0.3
+yfinance==1.6.0
+tqdm==4.70.0
+matplotlib==3.11.1
+pybind11==3.1.0
+setuptools==84.0.0

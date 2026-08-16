@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible software or data-acquisition defect
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include command, config path, market, traceback, and whether CPU/CUDA was active.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Paste `vpsh backend` and relevant package versions. Do not include secrets/private keys.

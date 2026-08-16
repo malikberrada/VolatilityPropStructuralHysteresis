@@ -1,0 +1,7 @@
+include README.md
+include REPRODUCIBILITY.md
+include pyproject.toml
+include setup.py
+recursive-include src/vpsh *.cpp *.cu *.py
+recursive-include config *.yaml
+recursive-include tests *.py

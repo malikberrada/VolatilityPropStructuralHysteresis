@@ -1,0 +1,66 @@
+{
+  "method": "Noncentral-t power scaling from corrected H7 jackknife standard errors",
+  "market_reference": {
+    "n": 15,
+    "se": 0.12452526053527155
+  },
+  "episode_reference": {
+    "n": 37,
+    "se": 0.08603174060909086
+  },
+  "formula": "SE_n = SE_ref * sqrt(n_ref/n)",
+  "joint_power_rule": "Require >=95% marginal power on market and episode tests; then P(both pass) >= 90% by Bonferroni.",
+  "planning_grid": [
+    {
+      "beta_abs": 0.15,
+      "markets_for_95pct_axis_power": 114,
+      "episodes_for_95pct_axis_power": 134,
+      "market_power": 0.9511339306121256,
+      "episode_power": 0.9511650042846898,
+      "bonferroni_lower_bound_joint_power": 0.9022989348968153,
+      "pairs_at_8_per_market": 912
+    },
+    {
+      "beta_abs": 0.18,
+      "markets_for_95pct_axis_power": 80,
+      "episodes_for_95pct_axis_power": 93,
+      "market_power": 0.9520003807349919,
+      "episode_power": 0.9502899696968845,
+      "bonferroni_lower_bound_joint_power": 0.9022903504318764,
+      "pairs_at_8_per_market": 640
+    },
+    {
+      "beta_abs": 0.2062332694117439,
+      "markets_for_95pct_axis_power": 61,
+      "episodes_for_95pct_axis_power": 72,
+      "market_power": 0.951232912425227,
+      "episode_power": 0.9522444931045463,
+      "bonferroni_lower_bound_joint_power": 0.9034774055297734,
+      "pairs_at_8_per_market": 488
+    }
+  ],
+  "recommended_H7R_v1_3": {
+    "planning_effect_abs": 0.18,
+    "minimum_successful_markets": 80,
+    "minimum_distinct_global_episodes": 93,
+    "minimum_eligible_pairs": 640,
+    "target_average_pairs_per_market": 8,
+    "estimated_market_axis_power": 0.9520003807349919,
+    "estimated_episode_axis_power": 0.9502899696968845,
+    "conservative_joint_power_lower_bound": 0.9022903504318764,
+    "pass_rule": "beta<0 AND p_market<0.05 AND p_episode<0.05",
+    "stop_rule": "markets>=80 AND episodes>=93 AND pairs>=640",
+    "underpowered_unblind": false
+  },
+  "more_conservative_beta_0_15": {
+    "minimum_successful_markets": 114,
+    "minimum_distinct_global_episodes": 134,
+    "minimum_eligible_pairs": 912,
+    "note": "This is the approximate design needed for >=90% Bonferroni lower-bound joint power if the true standardized effect is only -0.15."
+  },
+  "limitations": [
+    "This is prospective planning from H7 pilot standard errors, not a claim of exact finite-sample power.",
+    "The scaling assumes future market and episode information accumulates roughly like sqrt(n).",
+    "H7-R must remain blinded and must not adapt thresholds to interim coefficient signs or p-values."
+  ]
+}

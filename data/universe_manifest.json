@@ -1,0 +1,32 @@
+{
+  "file": "universe.csv",
+  "sha256": "f46c342bc075d89c4e0b53f617947276f5f917581062853a4a13e52fca20e5c5",
+  "rows_excluding_header": 1328,
+  "counts": {
+    "US": 503,
+    "EUROPE": 600,
+    "JAPAN": 225
+  },
+  "purpose": "Current broad candidate universe for VPSH; the pipeline performs calibration-period eligibility/coverage selection and caps assets per market.",
+  "sources": {
+    "US": {
+      "universe": "S&P 500",
+      "candidate_count": 503,
+      "note": "Current constituent snapshot used for the operational candidate universe; Yahoo class symbols normalized from dots to hyphens."
+    },
+    "EUROPE": {
+      "universe": "STOXX Europe 600",
+      "candidate_count": 600,
+      "snapshot": "13/Aug/2026",
+      "source_proxy": "iShares STOXX Europe 600 UCITS ETF (EXSA) holdings",
+      "note": "600 positive-share equity holdings; primary local-exchange tickers converted to Yahoo Finance suffixes."
+    },
+    "JAPAN": {
+      "universe": "Nikkei 225",
+      "candidate_count": 225,
+      "official_component_update": "2026-08-10",
+      "note": "Official Nikkei component codes converted to Yahoo Finance .T symbols."
+    }
+  },
+  "important_methodology_warning": "This is a CURRENT candidate universe, not a point-in-time 2014 constituent universe. Because VPSH calibrates through 2014-12-31 and studies from 2015-01-01, using only current constituents can induce survivorship/look-ahead bias."
+}

@@ -1,0 +1,852 @@
+protocol_version: H7P-v1.0.3-refractory-temporal-replication-robust-benchmark-preflight
+design_status: prospective_analysis_temporally_disjoint_blinded_external_replication
+question: Does unresolved structural hysteresis encode a refractory state that reduces
+  the equity network's susceptibility to the next volatility shock?
+discovery_origin:
+  protocol: H6P
+  role: hypothesis_generation_only
+  primary_direction_observed: negative
+  prohibition: H6P pairs and inferential results are never pooled into the H7 primary
+    test.
+temporal_replication:
+  calibration_start: '2000-01-03'
+  calibration_end: '2004-12-31'
+  study_start: '2005-01-03'
+  study_end: '2014-12-31'
+  disjoint_from_h6p_study_start: '2015-01-01'
+  rule: Every H7 primary pair must have previous_peak_date >= study_start and next_peak_date
+    <= study_end.
+  interpretation: Prospectively specified analysis on a historical, temporally disjoint
+    validation window; not future-data collection.
+primary_markets:
+- name: CANADA
+  region: ca
+  benchmark_candidates:
+  - ^GSPTSE
+  selection_method: dollar_volume
+- name: AUSTRALIA
+  region: au
+  benchmark_candidates:
+  - ^AXJO
+  selection_method: dollar_volume
+- name: HONG_KONG
+  region: hk
+  benchmark_candidates:
+  - ^HSI
+  selection_method: dollar_volume
+- name: SOUTH_KOREA
+  region: kr
+  benchmark_candidates:
+  - ^KS11
+  selection_method: dollar_volume
+- name: INDIA
+  region: in
+  benchmark_candidates:
+  - ^NSEI
+  selection_method: dollar_volume
+- name: BRAZIL
+  region: br
+  benchmark_candidates:
+  - ^BVSP
+  selection_method: dollar_volume
+- name: SINGAPORE
+  region: sg
+  benchmark_candidates:
+  - ^STI
+  selection_method: dollar_volume
+- name: TAIWAN
+  region: tw
+  benchmark_candidates:
+  - ^TWII
+  selection_method: dollar_volume
+- name: INDONESIA
+  region: id
+  benchmark_candidates:
+  - ^JKSE
+  selection_method: dollar_volume
+- name: MALAYSIA
+  region: my
+  benchmark_candidates:
+  - ^KLSE
+  selection_method: dollar_volume
+- name: SOUTH_AFRICA
+  region: za
+  benchmark_candidates:
+  - ^J203.JO
+  selection_method: dollar_volume
+- name: THAILAND
+  region: th
+  benchmark_candidates:
+  - ^SET.BK
+  selection_method: dollar_volume
+reserve_markets:
+- name: TURKEY
+  region: tr
+  benchmark_candidates:
+  - XU100.IS
+  selection_method: dollar_volume
+- name: MEXICO
+  region: mx
+  benchmark_candidates:
+  - ^MXX
+  selection_method: dollar_volume
+- name: NEW_ZEALAND
+  region: nz
+  benchmark_candidates:
+  - ^NZ50
+  selection_method: dollar_volume
+- name: PHILIPPINES
+  region: ph
+  benchmark_candidates:
+  - PSEI.PS
+  selection_method: dollar_volume
+- name: CHINA
+  region: cn
+  benchmark_candidates:
+  - 000001.SS
+  - 399001.SZ
+  - ^SSEC
+  selection_method: dollar_volume
+- name: SAUDI_ARABIA
+  region: sa
+  benchmark_candidates:
+  - ^TASI.SR
+  - ^TASI
+  selection_method: dollar_volume
+- name: ARGENTINA
+  region: ar
+  benchmark_candidates:
+  - ^MERV
+  selection_method: dollar_volume
+- name: CHILE
+  region: cl
+  benchmark_candidates:
+  - ^IPSA
+  selection_method: dollar_volume
+- name: ISRAEL
+  region: il
+  benchmark_candidates:
+  - ^TA125.TA
+  - ^TA35.TA
+  selection_method: dollar_volume
+- name: EGYPT
+  region: eg
+  benchmark_candidates:
+  - ^CASE30
+  selection_method: dollar_volume
+- name: VIETNAM
+  region: vn
+  benchmark_candidates:
+  - ^VNINDEX.VN
+  selection_method: dollar_volume
+- name: PAKISTAN
+  region: pk
+  benchmark_candidates:
+  - ^KSE
+  - KSE100.KA
+  selection_method: dollar_volume
+- name: UAE
+  region: ae
+  benchmark_candidates:
+  - ^ADI
+  - DFMGI.AE
+  selection_method: dollar_volume
+- name: QATAR
+  region: qa
+  benchmark_candidates:
+  - ^QSI
+  selection_method: dollar_volume
+- name: COLOMBIA
+  region: co
+  benchmark_candidates:
+  - ^COLCAP
+  selection_method: dollar_volume
+- name: KUWAIT
+  region: kw
+  benchmark_candidates:
+  - ^BKP
+  selection_method: dollar_volume
+- name: SRI_LANKA
+  region: lk
+  benchmark_candidates:
+  - ^CSE
+  selection_method: dollar_volume
+- name: PERU
+  region: pe
+  benchmark_candidates:
+  - ^SPBLPGPT
+  selection_method: dollar_volume
+- name: SWITZERLAND
+  region: ch
+  benchmark_candidates:
+  - ^SSMI
+  selection_method: dollar_volume
+- name: UNITED_KINGDOM
+  region: gb
+  benchmark_candidates:
+  - ^FTSE
+  selection_method: dollar_volume
+- name: GERMANY
+  region: de
+  benchmark_candidates:
+  - ^GDAXI
+  selection_method: dollar_volume
+- name: FRANCE
+  region: fr
+  benchmark_candidates:
+  - ^FCHI
+  selection_method: dollar_volume
+- name: NETHERLANDS
+  region: nl
+  benchmark_candidates:
+  - ^AEX
+  selection_method: dollar_volume
+- name: SPAIN
+  region: es
+  benchmark_candidates:
+  - ^IBEX
+  selection_method: dollar_volume
+- name: ITALY
+  region: it
+  benchmark_candidates:
+  - FTSEMIB.MI
+  - ^FTMIB
+  selection_method: dollar_volume
+- name: SWEDEN
+  region: se
+  benchmark_candidates:
+  - ^OMX
+  selection_method: dollar_volume
+- name: NORWAY
+  region: false
+  benchmark_candidates:
+  - ^OSEAX
+  - ^OSEBX
+  selection_method: dollar_volume
+- name: DENMARK
+  region: dk
+  benchmark_candidates:
+  - ^OMXC25
+  selection_method: dollar_volume
+- name: FINLAND
+  region: fi
+  benchmark_candidates:
+  - ^OMXH25
+  selection_method: dollar_volume
+- name: POLAND
+  region: pl
+  benchmark_candidates:
+  - ^WIG20
+  selection_method: dollar_volume
+- name: AUSTRIA
+  region: at
+  benchmark_candidates:
+  - ^ATX
+  selection_method: dollar_volume
+- name: BELGIUM
+  region: be
+  benchmark_candidates:
+  - ^BFX
+  selection_method: dollar_volume
+- name: IRELAND
+  region: ie
+  benchmark_candidates:
+  - ^ISEQ
+  selection_method: dollar_volume
+- name: PORTUGAL
+  region: pt
+  benchmark_candidates:
+  - PSI20.LS
+  - ^PSI20
+  selection_method: dollar_volume
+- name: GREECE
+  region: gr
+  benchmark_candidates:
+  - GD.AT
+  - ^ATG
+  selection_method: dollar_volume
+benchmark_preflight:
+  download_start: '2000-01-01'
+  download_end: '2015-01-10'
+  minimum_rows: 1000
+  must_start_by: '2007-12-31'
+  must_end_on_or_after: '2014-12-15'
+  reserve_failure_policy: unavailable_at_freeze
+  primary_failure_policy: unavailable_at_freeze
+  minimum_available_primary_markets_after_preflight: 10
+  rationale: A market whose pre-specified benchmark cannot support the locked 2005-2014
+    validation window is objectively unavailable before H7 outcome construction. H7
+    may proceed only if at least 10 primary markets remain available.
+  download_retries: 3
+  retry_backoff_seconds: 1.0
+  acquisition_paths:
+  - yf.download(single,start/end)
+  - Ticker.history(start/end)
+  - Ticker.history(period=max) clipped to preflight window
+  technical_policy: A benchmark candidate is rejected only after all pre-specified
+    acquisition paths/retries fail or after recovered data fail the unchanged historical-coverage
+    guard.
+universe_snapshot:
+  source: yfinance.screen EquityQuery(region), sorted by intradaymarketcap
+  sort_field: intradaymarketcap
+  sort_ascending: false
+  screen_retries: 3
+  screen_retry_backoff_seconds: 1.0
+  raw_candidate_pool_per_market: 500
+  max_raw_candidate_pool_per_market: 2500
+  candidate_pool_expansion_step: 500
+  screen_page_size: 250
+  exchange_fallbacks:
+    ca:
+    - TOR
+    - NEO
+    - CNQ
+    - VAN
+    au:
+    - ASX
+    - CXA
+    hk:
+    - HKG
+    kr:
+    - KOE
+    - KSC
+    in:
+    - BSE
+    - NSI
+    br:
+    - SAO
+    sg:
+    - SES
+    tw:
+    - TAI
+    - TWO
+    id:
+    - JKT
+    my:
+    - KLS
+    za:
+    - JNB
+    th:
+    - SET
+    tr:
+    - IST
+    mx:
+    - MEX
+    nz:
+    - NZE
+    ph:
+    - PHP
+    - PHS
+    cn:
+    - SHH
+    - SHZ
+    sa:
+    - SAU
+    ar:
+    - BUE
+    cl:
+    - SGO
+    il:
+    - TLV
+    eg:
+    - CAI
+    vn:
+    - VSE
+    pk:
+    - KAR
+    ae:
+    - DFM
+    qa:
+    - DOH
+    co:
+    - BVC
+    kw:
+    - KUW
+    lk:
+    - CSE
+    ch:
+    - EBS
+    gb:
+    - LSE
+    - AQS
+    - CXE
+    - IOB
+    de:
+    - GER
+    - FRA
+    - EUX
+    fr:
+    - PAR
+    - ENX
+    nl:
+    - AMS
+    es:
+    - MAD
+    - MCE
+    it:
+    - MIL
+    - MDD
+    se:
+    - STO
+    false:
+    - OSL
+    dk:
+    - CPH
+    fi:
+    - HEL
+    pl:
+    - WSE
+    at:
+    - VIE
+    be:
+    - BRU
+    ie:
+    - ISE
+    pt:
+    - LIS
+    gr:
+    - ATH
+universe_cleaning:
+  policy_version: local_primary_common_equity_v2_H7
+  clean_target_per_market: 225
+  minimum_clean_candidates_primary: 80
+  minimum_clean_candidates_reserve: 40
+  metadata_workers: 6
+  metadata_retries: 2
+  metadata_retry_backoff_seconds: 1.0
+  metadata_unknown_policy: exclude
+  thailand_dr_issuer_numbers:
+  - '01'
+  - '03'
+  - '06'
+  - '13'
+  - '19'
+  - '80'
+  market_policies:
+    CANADA:
+      allowed_exchanges:
+      - TOR
+      - NEO
+      - CNQ
+      - VAN
+      exchange_priority:
+      - TOR
+      - NEO
+      - CNQ
+      - VAN
+      issuer_country_allowlist:
+      - Canada
+    AUSTRALIA:
+      allowed_exchanges:
+      - ASX
+      exchange_priority:
+      - ASX
+      issuer_country_allowlist:
+      - Australia
+    HONG_KONG:
+      allowed_exchanges:
+      - HKG
+      exchange_priority:
+      - HKG
+      issuer_country_allowlist:
+      - Hong Kong
+      - China
+    SOUTH_KOREA:
+      allowed_exchanges:
+      - KOE
+      - KSC
+      exchange_priority:
+      - KOE
+      - KSC
+      issuer_country_allowlist:
+      - South Korea
+      - Korea
+    INDIA:
+      allowed_exchanges:
+      - NSI
+      exchange_priority:
+      - NSI
+      issuer_country_allowlist:
+      - India
+    BRAZIL:
+      allowed_exchanges:
+      - SAO
+      exchange_priority:
+      - SAO
+      issuer_country_allowlist:
+      - Brazil
+    SINGAPORE:
+      allowed_exchanges:
+      - SES
+      exchange_priority:
+      - SES
+      issuer_country_allowlist:
+      - Singapore
+    TAIWAN:
+      allowed_exchanges:
+      - TAI
+      - TWO
+      exchange_priority:
+      - TAI
+      - TWO
+      issuer_country_allowlist:
+      - Taiwan
+    INDONESIA:
+      allowed_exchanges:
+      - JKT
+      exchange_priority:
+      - JKT
+      issuer_country_allowlist:
+      - Indonesia
+    MALAYSIA:
+      allowed_exchanges:
+      - KLS
+      exchange_priority:
+      - KLS
+      issuer_country_allowlist:
+      - Malaysia
+    SOUTH_AFRICA:
+      allowed_exchanges:
+      - JNB
+      exchange_priority:
+      - JNB
+      issuer_country_allowlist:
+      - South Africa
+    THAILAND:
+      allowed_exchanges:
+      - SET
+      exchange_priority:
+      - SET
+      issuer_country_allowlist:
+      - Thailand
+    TURKEY:
+      allowed_exchanges:
+      - IST
+      exchange_priority:
+      - IST
+      issuer_country_allowlist:
+      - Turkey
+      - Türkiye
+    MEXICO:
+      allowed_exchanges:
+      - MEX
+      exchange_priority:
+      - MEX
+      issuer_country_allowlist:
+      - Mexico
+    NEW_ZEALAND:
+      allowed_exchanges:
+      - NZE
+      exchange_priority:
+      - NZE
+      issuer_country_allowlist:
+      - New Zealand
+    PHILIPPINES:
+      allowed_exchanges:
+      - PHP
+      - PHS
+      exchange_priority:
+      - PHP
+      - PHS
+      issuer_country_allowlist:
+      - Philippines
+    CHINA:
+      allowed_exchanges:
+      - SHH
+      - SHZ
+      exchange_priority:
+      - SHH
+      - SHZ
+      issuer_country_allowlist:
+      - China
+    SAUDI_ARABIA:
+      allowed_exchanges:
+      - SAU
+      exchange_priority:
+      - SAU
+      issuer_country_allowlist:
+      - Saudi Arabia
+    ARGENTINA:
+      allowed_exchanges:
+      - BUE
+      exchange_priority:
+      - BUE
+      issuer_country_allowlist:
+      - Argentina
+    CHILE:
+      allowed_exchanges:
+      - SGO
+      exchange_priority:
+      - SGO
+      issuer_country_allowlist:
+      - Chile
+    ISRAEL:
+      allowed_exchanges:
+      - TLV
+      exchange_priority:
+      - TLV
+      issuer_country_allowlist:
+      - Israel
+    EGYPT:
+      allowed_exchanges:
+      - CAI
+      exchange_priority:
+      - CAI
+      issuer_country_allowlist:
+      - Egypt
+    VIETNAM:
+      allowed_exchanges:
+      - VSE
+      exchange_priority:
+      - VSE
+      issuer_country_allowlist:
+      - Vietnam
+    PAKISTAN:
+      allowed_exchanges:
+      - KAR
+      exchange_priority:
+      - KAR
+      issuer_country_allowlist:
+      - Pakistan
+    UAE:
+      allowed_exchanges:
+      - DFM
+      exchange_priority:
+      - DFM
+      issuer_country_allowlist:
+      - United Arab Emirates
+    QATAR:
+      allowed_exchanges:
+      - DOH
+      exchange_priority:
+      - DOH
+      issuer_country_allowlist:
+      - Qatar
+    COLOMBIA:
+      allowed_exchanges:
+      - BVC
+      exchange_priority:
+      - BVC
+      issuer_country_allowlist:
+      - Colombia
+    KUWAIT:
+      allowed_exchanges:
+      - KUW
+      exchange_priority:
+      - KUW
+      issuer_country_allowlist:
+      - Kuwait
+    SRI_LANKA:
+      allowed_exchanges:
+      - CSE
+      exchange_priority:
+      - CSE
+      issuer_country_allowlist:
+      - Sri Lanka
+    PERU:
+      allowed_exchanges: []
+      exchange_priority: []
+      issuer_country_allowlist:
+      - Peru
+    SWITZERLAND:
+      allowed_exchanges:
+      - EBS
+      exchange_priority:
+      - EBS
+      issuer_country_allowlist:
+      - Switzerland
+    UNITED_KINGDOM:
+      allowed_exchanges:
+      - LSE
+      - AQS
+      - CXE
+      - IOB
+      exchange_priority:
+      - LSE
+      - AQS
+      - CXE
+      - IOB
+      issuer_country_allowlist:
+      - United Kingdom
+      - UK
+    GERMANY:
+      allowed_exchanges:
+      - GER
+      - FRA
+      - EUX
+      exchange_priority:
+      - GER
+      - FRA
+      - EUX
+      issuer_country_allowlist:
+      - Germany
+    FRANCE:
+      allowed_exchanges:
+      - PAR
+      - ENX
+      exchange_priority:
+      - PAR
+      - ENX
+      issuer_country_allowlist:
+      - France
+    NETHERLANDS:
+      allowed_exchanges:
+      - AMS
+      exchange_priority:
+      - AMS
+      issuer_country_allowlist:
+      - Netherlands
+    SPAIN:
+      allowed_exchanges:
+      - MAD
+      - MCE
+      exchange_priority:
+      - MAD
+      - MCE
+      issuer_country_allowlist:
+      - Spain
+    ITALY:
+      allowed_exchanges:
+      - MIL
+      - MDD
+      exchange_priority:
+      - MIL
+      - MDD
+      issuer_country_allowlist:
+      - Italy
+    SWEDEN:
+      allowed_exchanges:
+      - STO
+      exchange_priority:
+      - STO
+      issuer_country_allowlist:
+      - Sweden
+    NORWAY:
+      allowed_exchanges:
+      - OSL
+      exchange_priority:
+      - OSL
+      issuer_country_allowlist:
+      - Norway
+    DENMARK:
+      allowed_exchanges:
+      - CPH
+      exchange_priority:
+      - CPH
+      issuer_country_allowlist:
+      - Denmark
+    FINLAND:
+      allowed_exchanges:
+      - HEL
+      exchange_priority:
+      - HEL
+      issuer_country_allowlist:
+      - Finland
+    POLAND:
+      allowed_exchanges:
+      - WSE
+      exchange_priority:
+      - WSE
+      issuer_country_allowlist:
+      - Poland
+    AUSTRIA:
+      allowed_exchanges:
+      - VIE
+      exchange_priority:
+      - VIE
+      issuer_country_allowlist:
+      - Austria
+    BELGIUM:
+      allowed_exchanges:
+      - BRU
+      exchange_priority:
+      - BRU
+      issuer_country_allowlist:
+      - Belgium
+    IRELAND:
+      allowed_exchanges:
+      - ISE
+      exchange_priority:
+      - ISE
+      issuer_country_allowlist:
+      - Ireland
+    PORTUGAL:
+      allowed_exchanges:
+      - LIS
+      exchange_priority:
+      - LIS
+      issuer_country_allowlist:
+      - Portugal
+    GREECE:
+      allowed_exchanges:
+      - ATH
+      exchange_priority:
+      - ATH
+      issuer_country_allowlist:
+      - Greece
+stopping_rule:
+  minimum_successful_new_markets: 10
+  minimum_eligible_pairs: 80
+  reserve_activation: fixed_order_only
+  final_if_all_prespecified_exhausted: false
+  underpowered_unblind_allowed: false
+  extension_policy_if_exhausted_below_target: Remain blinded. Start a separately versioned,
+    outcome-blind extension before collecting any further market.
+h7_definition:
+  predictor: C_recovery
+  outcome: D_shock_next
+  controls:
+  - deltaS_next
+  - log1p_sessions_recovery_to_next_peak
+  hypothesis: global beta < 0
+  interpretation: Persistent unresolved structural hysteresis encodes a refractory/adaptive
+    state associated with lower next-shock structural susceptibility.
+primary_model:
+  family: hierarchical_random_intercept_random_slope_REML
+  equation: D_z = alpha + beta*C_z + gamma*deltaS_z + delta*logage_z + u0_market +
+    u1_market*C_z + eps
+  random_effects:
+  - intercept
+  - C_recovery_z
+  primary_parameter: beta
+  alternative: less
+  alpha: 0.05
+  inference: market_jackknife_t
+  pass_rule: beta < 0 AND one-sided market-jackknife p < 0.05
+meta_analytic_robustness:
+  enabled: true
+  model: within-market partial slopes -> REML random-effects meta-analysis
+  hartung_knapp: true
+  alternative: less
+secondary_family:
+  holm_alpha: 0.05
+  endpoints:
+    nonlinear:
+      equation: D_z ~ C_z + (C_z^2-1) + deltaS_z + logage_z + market random intercept/slope(C_z)
+      parameter: beta_C2
+      alternative: two_sided
+    scar_x_shock_attenuation:
+      equation: D_z ~ C_z + deltaS_z + C_z*deltaS_z + logage_z + market random intercept/slope(C_z)
+      parameter: lambda_C_x_deltaS
+      alternative: less
+  policy: Secondary endpoints cannot rescue a failed primary H7-.
+blind:
+  mode: RSA-OAEP + AES-256-GCM encrypted market payloads
+  reveal_before_stop: false
+  underpowered_release: forbidden
+  public_status_fields_only:
+  - market
+  - eligible_pairs
+  - potential_pairs
+  - exclusion_reason_counts
+  - source_artifact_hashes
+reproducibility:
+  seed: 20260817
+  lock_source_files:
+  - h6_susceptibility.py
+  - h7_prospective.py
+  - operators.py
+  - hysteresis.py
+  - features.py
+  - data.py
+  - pipeline.py

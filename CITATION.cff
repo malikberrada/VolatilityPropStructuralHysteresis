@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or the associated research, please cite this repository and the working paper."
+title: "Volatility Propagation and Structural Hysteresis in Equity Networks (VPSH)"
+type: software
+version: "0.1.4"
+date-released: "2026-08-17"
+authors:
+  - family-names: "Berrada"
+    given-names: "Abdelmalik"
+preferred-citation:
+  type: article
+  title: "Volatility Recovers Before Network Structure: Structural Hysteresis in Global Equity Propagation Networks"
+  authors:
+    - family-names: "Berrada"
+      given-names: "Abdelmalik"
+  year: 2026

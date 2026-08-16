@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=75", "wheel", "pybind11>=3.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vpsh"
+version = "0.1.4"
+description = "Volatility Propagation and Structural Hysteresis in Equity Networks"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  {name = "Abdelmalik Berrada"}
+]
+keywords = [
+  "quantitative finance",
+  "financial networks",
+  "volatility",
+  "hysteresis",
+  "systemic risk",
+  "CUDA"
+]
+dependencies = [
+  "numpy>=2.1",
+  "pandas>=2.2",
+  "scipy>=1.14",
+  "scikit-learn>=1.6",
+  "pyarrow>=18",
+  "PyYAML>=6.0",
+  "yfinance>=1.6.0,<2",
+  "tqdm>=4.66",
+  "matplotlib>=3.9",
+  "cryptography>=43"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "build>=1.2"
+]
+
+[project.scripts]
+vpsh = "vpsh.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

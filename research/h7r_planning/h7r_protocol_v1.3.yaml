@@ -1,0 +1,50 @@
+h7r:
+  protocol_version: "H7R-v1.3-powered-crossed-dependence"
+
+  primary_hypothesis:
+    parameter: beta_C
+    alternative: "less"
+    alpha: 0.05
+
+  corrected_semantics:
+    age_origin: "recovery_confirm_date"
+    random_market_intercept: false
+    random_market_slope_C: true
+    global_shock_episode_effect: true
+
+  global_episode:
+    date: "next_peak_date"
+    new_episode_if_calendar_gap_gt_days: 10
+
+  primary_inference:
+    market_jackknife: "leave-one-market-out, t_(M-1), one-sided less"
+    episode_jackknife: "leave-one-global-episode-out, t_(E-1), one-sided less"
+    pass_rule: "beta_C < 0 AND p_market < 0.05 AND p_episode < 0.05"
+    no_choice_of_cluster_after_unblind: true
+
+  power_lock:
+    planning_effect_abs: 0.18
+    target_marginal_power_each_axis: 0.95
+    conservative_joint_power_target: 0.90
+    joint_bound_method: "Bonferroni: P(A and B) >= P(A)+P(B)-1"
+    minimum_successful_markets: 80
+    minimum_distinct_global_shock_episodes: 93
+    minimum_eligible_pairs: 640
+    target_average_pairs_per_market: 8
+    stop_operator: "AND"
+    no_underpowered_unblind: true
+
+  independence:
+    reuse_H6_pairs: false
+    reuse_H7_pairs: false
+    select_markets_using_H7R_outcomes: false
+    select_pairs_using_H7R_outcomes: false
+
+  frozen_robustness:
+    - "episode gap 5 calendar days"
+    - "episode gap 15 calendar days"
+    - "original H7 random-intercept/random-slope specification"
+    - "markets with >=5 eligible pairs"
+    - "market-slope REML meta-analysis + modified Hartung-Knapp"
+    - "event-only technical-completion exclusion sensitivity"
+  robustness_cannot_rescue_primary: true

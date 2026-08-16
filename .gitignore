@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+.env
+.python-version.local
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Research data and generated runs
+data/universe.csv
+data/*_metadata_cache.jsonl
+runs/
+cache/
+**/cache/
+*.parquet
+*.npy
+*.npz
+
+# Secrets / blinded research
+*.pem
+*.key
+*.enc
+*_private_key*
+private/
+secrets/
+
+# Temporary / backups / patch history
+*.bak
+*.tmp
+*.orig
+*.rej
+*.patch
+*.rar
+*.zip

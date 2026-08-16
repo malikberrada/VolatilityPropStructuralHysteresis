@@ -1,0 +1,2002 @@
+protocol_version: H7P-v1.0.3-refractory-temporal-replication-robust-benchmark-preflight
+design_status: prospective_analysis_temporally_disjoint_blinded_external_replication
+question: Does unresolved structural hysteresis encode a refractory state that reduces
+  the equity network's susceptibility to the next volatility shock?
+discovery_origin:
+  protocol: H6P
+  role: hypothesis_generation_only
+  primary_direction_observed: negative
+  prohibition: H6P pairs and inferential results are never pooled into the H7 primary
+    test.
+temporal_replication:
+  calibration_start: '2000-01-03'
+  calibration_end: '2004-12-31'
+  study_start: '2005-01-03'
+  study_end: '2014-12-31'
+  disjoint_from_h6p_study_start: '2015-01-01'
+  rule: Every H7 primary pair must have previous_peak_date >= study_start and next_peak_date
+    <= study_end.
+  interpretation: Prospectively specified analysis on a historical, temporally disjoint
+    validation window; not future-data collection.
+primary_markets:
+- name: CANADA
+  region: ca
+  selection_method: dollar_volume
+  benchmark: ^GSPTSE
+- name: AUSTRALIA
+  region: au
+  selection_method: dollar_volume
+  benchmark: ^AXJO
+- name: HONG_KONG
+  region: hk
+  selection_method: dollar_volume
+  benchmark: ^HSI
+- name: SOUTH_KOREA
+  region: kr
+  selection_method: dollar_volume
+  benchmark: ^KS11
+- name: INDIA
+  region: in
+  selection_method: dollar_volume
+  benchmark: ^NSEI
+- name: BRAZIL
+  region: br
+  selection_method: dollar_volume
+  benchmark: ^BVSP
+- name: SINGAPORE
+  region: sg
+  selection_method: dollar_volume
+  benchmark: ^STI
+- name: TAIWAN
+  region: tw
+  selection_method: dollar_volume
+  benchmark: ^TWII
+- name: INDONESIA
+  region: id
+  selection_method: dollar_volume
+  benchmark: ^JKSE
+- name: MALAYSIA
+  region: my
+  selection_method: dollar_volume
+  benchmark: ^KLSE
+- name: THAILAND
+  region: th
+  selection_method: dollar_volume
+  benchmark: ^SET.BK
+reserve_markets:
+- name: TURKEY
+  region: tr
+  selection_method: dollar_volume
+  benchmark: XU100.IS
+- name: MEXICO
+  region: mx
+  selection_method: dollar_volume
+  benchmark: ^MXX
+- name: NEW_ZEALAND
+  region: nz
+  selection_method: dollar_volume
+  benchmark: ^NZ50
+- name: PHILIPPINES
+  region: ph
+  selection_method: dollar_volume
+  benchmark: PSEI.PS
+- name: CHINA
+  region: cn
+  selection_method: dollar_volume
+  benchmark: 000001.SS
+- name: SAUDI_ARABIA
+  region: sa
+  selection_method: dollar_volume
+  benchmark: ^TASI.SR
+- name: ARGENTINA
+  region: ar
+  selection_method: dollar_volume
+  benchmark: ^MERV
+- name: CHILE
+  region: cl
+  selection_method: dollar_volume
+  benchmark: ^IPSA
+- name: ISRAEL
+  region: il
+  selection_method: dollar_volume
+  benchmark: ^TA125.TA
+- name: PAKISTAN
+  region: pk
+  selection_method: dollar_volume
+  benchmark: ^KSE
+- name: UAE
+  region: ae
+  selection_method: dollar_volume
+  benchmark: DFMGI.AE
+- name: QATAR
+  region: qa
+  selection_method: dollar_volume
+  benchmark: ^QSI
+- name: SRI_LANKA
+  region: lk
+  selection_method: dollar_volume
+  benchmark: ^CSE
+- name: SWITZERLAND
+  region: ch
+  selection_method: dollar_volume
+  benchmark: ^SSMI
+- name: UNITED_KINGDOM
+  region: gb
+  selection_method: dollar_volume
+  benchmark: ^FTSE
+- name: GERMANY
+  region: de
+  selection_method: dollar_volume
+  benchmark: ^GDAXI
+- name: FRANCE
+  region: fr
+  selection_method: dollar_volume
+  benchmark: ^FCHI
+- name: NETHERLANDS
+  region: nl
+  selection_method: dollar_volume
+  benchmark: ^AEX
+- name: SPAIN
+  region: es
+  selection_method: dollar_volume
+  benchmark: ^IBEX
+- name: ITALY
+  region: it
+  selection_method: dollar_volume
+  benchmark: FTSEMIB.MI
+- name: AUSTRIA
+  region: at
+  selection_method: dollar_volume
+  benchmark: ^ATX
+- name: BELGIUM
+  region: be
+  selection_method: dollar_volume
+  benchmark: ^BFX
+- name: IRELAND
+  region: ie
+  selection_method: dollar_volume
+  benchmark: ^ISEQ
+- name: GREECE
+  region: gr
+  selection_method: dollar_volume
+  benchmark: GD.AT
+benchmark_preflight:
+  download_start: '2000-01-01'
+  download_end: '2015-01-10'
+  minimum_rows: 1000
+  must_start_by: '2007-12-31'
+  must_end_on_or_after: '2014-12-15'
+  reserve_failure_policy: unavailable_at_freeze
+  primary_failure_policy: unavailable_at_freeze
+  minimum_available_primary_markets_after_preflight: 10
+  rationale: A market whose pre-specified benchmark cannot support the locked 2005-2014
+    validation window is objectively unavailable before H7 outcome construction. H7
+    may proceed only if at least 10 primary markets remain available.
+  download_retries: 3
+  retry_backoff_seconds: 1.0
+  acquisition_paths:
+  - yf.download(single,start/end)
+  - Ticker.history(start/end)
+  - Ticker.history(period=max) clipped to preflight window
+  technical_policy: A benchmark candidate is rejected only after all pre-specified
+    acquisition paths/retries fail or after recovered data fail the unchanged historical-coverage
+    guard.
+universe_snapshot:
+  source: yfinance.screen EquityQuery(region), sorted by intradaymarketcap
+  sort_field: intradaymarketcap
+  sort_ascending: false
+  screen_retries: 3
+  screen_retry_backoff_seconds: 1.0
+  raw_candidate_pool_per_market: 500
+  max_raw_candidate_pool_per_market: 2500
+  candidate_pool_expansion_step: 500
+  screen_page_size: 250
+  exchange_fallbacks:
+    ca:
+    - TOR
+    - NEO
+    - CNQ
+    - VAN
+    au:
+    - ASX
+    - CXA
+    hk:
+    - HKG
+    kr:
+    - KOE
+    - KSC
+    in:
+    - BSE
+    - NSI
+    br:
+    - SAO
+    sg:
+    - SES
+    tw:
+    - TAI
+    - TWO
+    id:
+    - JKT
+    my:
+    - KLS
+    za:
+    - JNB
+    th:
+    - SET
+    tr:
+    - IST
+    mx:
+    - MEX
+    nz:
+    - NZE
+    ph:
+    - PHP
+    - PHS
+    cn:
+    - SHH
+    - SHZ
+    sa:
+    - SAU
+    ar:
+    - BUE
+    cl:
+    - SGO
+    il:
+    - TLV
+    eg:
+    - CAI
+    vn:
+    - VSE
+    pk:
+    - KAR
+    ae:
+    - DFM
+    qa:
+    - DOH
+    co:
+    - BVC
+    kw:
+    - KUW
+    lk:
+    - CSE
+    ch:
+    - EBS
+    gb:
+    - LSE
+    - AQS
+    - CXE
+    - IOB
+    de:
+    - GER
+    - FRA
+    - EUX
+    fr:
+    - PAR
+    - ENX
+    nl:
+    - AMS
+    es:
+    - MAD
+    - MCE
+    it:
+    - MIL
+    - MDD
+    se:
+    - STO
+    false:
+    - OSL
+    dk:
+    - CPH
+    fi:
+    - HEL
+    pl:
+    - WSE
+    at:
+    - VIE
+    be:
+    - BRU
+    ie:
+    - ISE
+    pt:
+    - LIS
+    gr:
+    - ATH
+universe_cleaning:
+  policy_version: local_primary_common_equity_v2_H7
+  clean_target_per_market: 225
+  minimum_clean_candidates_primary: 80
+  minimum_clean_candidates_reserve: 40
+  metadata_workers: 6
+  metadata_retries: 2
+  metadata_retry_backoff_seconds: 1.0
+  metadata_unknown_policy: exclude
+  thailand_dr_issuer_numbers:
+  - '01'
+  - '03'
+  - '06'
+  - '13'
+  - '19'
+  - '80'
+  market_policies:
+    CANADA:
+      allowed_exchanges:
+      - TOR
+      - NEO
+      - CNQ
+      - VAN
+      exchange_priority:
+      - TOR
+      - NEO
+      - CNQ
+      - VAN
+      issuer_country_allowlist:
+      - Canada
+    AUSTRALIA:
+      allowed_exchanges:
+      - ASX
+      exchange_priority:
+      - ASX
+      issuer_country_allowlist:
+      - Australia
+    HONG_KONG:
+      allowed_exchanges:
+      - HKG
+      exchange_priority:
+      - HKG
+      issuer_country_allowlist:
+      - Hong Kong
+      - China
+    SOUTH_KOREA:
+      allowed_exchanges:
+      - KOE
+      - KSC
+      exchange_priority:
+      - KOE
+      - KSC
+      issuer_country_allowlist:
+      - South Korea
+      - Korea
+    INDIA:
+      allowed_exchanges:
+      - NSI
+      exchange_priority:
+      - NSI
+      issuer_country_allowlist:
+      - India
+    BRAZIL:
+      allowed_exchanges:
+      - SAO
+      exchange_priority:
+      - SAO
+      issuer_country_allowlist:
+      - Brazil
+    SINGAPORE:
+      allowed_exchanges:
+      - SES
+      exchange_priority:
+      - SES
+      issuer_country_allowlist:
+      - Singapore
+    TAIWAN:
+      allowed_exchanges:
+      - TAI
+      - TWO
+      exchange_priority:
+      - TAI
+      - TWO
+      issuer_country_allowlist:
+      - Taiwan
+    INDONESIA:
+      allowed_exchanges:
+      - JKT
+      exchange_priority:
+      - JKT
+      issuer_country_allowlist:
+      - Indonesia
+    MALAYSIA:
+      allowed_exchanges:
+      - KLS
+      exchange_priority:
+      - KLS
+      issuer_country_allowlist:
+      - Malaysia
+    SOUTH_AFRICA:
+      allowed_exchanges:
+      - JNB
+      exchange_priority:
+      - JNB
+      issuer_country_allowlist:
+      - South Africa
+    THAILAND:
+      allowed_exchanges:
+      - SET
+      exchange_priority:
+      - SET
+      issuer_country_allowlist:
+      - Thailand
+    TURKEY:
+      allowed_exchanges:
+      - IST
+      exchange_priority:
+      - IST
+      issuer_country_allowlist:
+      - Turkey
+      - Türkiye
+    MEXICO:
+      allowed_exchanges:
+      - MEX
+      exchange_priority:
+      - MEX
+      issuer_country_allowlist:
+      - Mexico
+    NEW_ZEALAND:
+      allowed_exchanges:
+      - NZE
+      exchange_priority:
+      - NZE
+      issuer_country_allowlist:
+      - New Zealand
+    PHILIPPINES:
+      allowed_exchanges:
+      - PHP
+      - PHS
+      exchange_priority:
+      - PHP
+      - PHS
+      issuer_country_allowlist:
+      - Philippines
+    CHINA:
+      allowed_exchanges:
+      - SHH
+      - SHZ
+      exchange_priority:
+      - SHH
+      - SHZ
+      issuer_country_allowlist:
+      - China
+    SAUDI_ARABIA:
+      allowed_exchanges:
+      - SAU
+      exchange_priority:
+      - SAU
+      issuer_country_allowlist:
+      - Saudi Arabia
+    ARGENTINA:
+      allowed_exchanges:
+      - BUE
+      exchange_priority:
+      - BUE
+      issuer_country_allowlist:
+      - Argentina
+    CHILE:
+      allowed_exchanges:
+      - SGO
+      exchange_priority:
+      - SGO
+      issuer_country_allowlist:
+      - Chile
+    ISRAEL:
+      allowed_exchanges:
+      - TLV
+      exchange_priority:
+      - TLV
+      issuer_country_allowlist:
+      - Israel
+    EGYPT:
+      allowed_exchanges:
+      - CAI
+      exchange_priority:
+      - CAI
+      issuer_country_allowlist:
+      - Egypt
+    VIETNAM:
+      allowed_exchanges:
+      - VSE
+      exchange_priority:
+      - VSE
+      issuer_country_allowlist:
+      - Vietnam
+    PAKISTAN:
+      allowed_exchanges:
+      - KAR
+      exchange_priority:
+      - KAR
+      issuer_country_allowlist:
+      - Pakistan
+    UAE:
+      allowed_exchanges:
+      - DFM
+      exchange_priority:
+      - DFM
+      issuer_country_allowlist:
+      - United Arab Emirates
+    QATAR:
+      allowed_exchanges:
+      - DOH
+      exchange_priority:
+      - DOH
+      issuer_country_allowlist:
+      - Qatar
+    COLOMBIA:
+      allowed_exchanges:
+      - BVC
+      exchange_priority:
+      - BVC
+      issuer_country_allowlist:
+      - Colombia
+    KUWAIT:
+      allowed_exchanges:
+      - KUW
+      exchange_priority:
+      - KUW
+      issuer_country_allowlist:
+      - Kuwait
+    SRI_LANKA:
+      allowed_exchanges:
+      - CSE
+      exchange_priority:
+      - CSE
+      issuer_country_allowlist:
+      - Sri Lanka
+    PERU:
+      allowed_exchanges: []
+      exchange_priority: []
+      issuer_country_allowlist:
+      - Peru
+    SWITZERLAND:
+      allowed_exchanges:
+      - EBS
+      exchange_priority:
+      - EBS
+      issuer_country_allowlist:
+      - Switzerland
+    UNITED_KINGDOM:
+      allowed_exchanges:
+      - LSE
+      - AQS
+      - CXE
+      - IOB
+      exchange_priority:
+      - LSE
+      - AQS
+      - CXE
+      - IOB
+      issuer_country_allowlist:
+      - United Kingdom
+      - UK
+    GERMANY:
+      allowed_exchanges:
+      - GER
+      - FRA
+      - EUX
+      exchange_priority:
+      - GER
+      - FRA
+      - EUX
+      issuer_country_allowlist:
+      - Germany
+    FRANCE:
+      allowed_exchanges:
+      - PAR
+      - ENX
+      exchange_priority:
+      - PAR
+      - ENX
+      issuer_country_allowlist:
+      - France
+    NETHERLANDS:
+      allowed_exchanges:
+      - AMS
+      exchange_priority:
+      - AMS
+      issuer_country_allowlist:
+      - Netherlands
+    SPAIN:
+      allowed_exchanges:
+      - MAD
+      - MCE
+      exchange_priority:
+      - MAD
+      - MCE
+      issuer_country_allowlist:
+      - Spain
+    ITALY:
+      allowed_exchanges:
+      - MIL
+      - MDD
+      exchange_priority:
+      - MIL
+      - MDD
+      issuer_country_allowlist:
+      - Italy
+    SWEDEN:
+      allowed_exchanges:
+      - STO
+      exchange_priority:
+      - STO
+      issuer_country_allowlist:
+      - Sweden
+    NORWAY:
+      allowed_exchanges:
+      - OSL
+      exchange_priority:
+      - OSL
+      issuer_country_allowlist:
+      - Norway
+    DENMARK:
+      allowed_exchanges:
+      - CPH
+      exchange_priority:
+      - CPH
+      issuer_country_allowlist:
+      - Denmark
+    FINLAND:
+      allowed_exchanges:
+      - HEL
+      exchange_priority:
+      - HEL
+      issuer_country_allowlist:
+      - Finland
+    POLAND:
+      allowed_exchanges:
+      - WSE
+      exchange_priority:
+      - WSE
+      issuer_country_allowlist:
+      - Poland
+    AUSTRIA:
+      allowed_exchanges:
+      - VIE
+      exchange_priority:
+      - VIE
+      issuer_country_allowlist:
+      - Austria
+    BELGIUM:
+      allowed_exchanges:
+      - BRU
+      exchange_priority:
+      - BRU
+      issuer_country_allowlist:
+      - Belgium
+    IRELAND:
+      allowed_exchanges:
+      - ISE
+      exchange_priority:
+      - ISE
+      issuer_country_allowlist:
+      - Ireland
+    PORTUGAL:
+      allowed_exchanges:
+      - LIS
+      exchange_priority:
+      - LIS
+      issuer_country_allowlist:
+      - Portugal
+    GREECE:
+      allowed_exchanges:
+      - ATH
+      exchange_priority:
+      - ATH
+      issuer_country_allowlist:
+      - Greece
+stopping_rule:
+  minimum_successful_new_markets: 10
+  minimum_eligible_pairs: 80
+  reserve_activation: fixed_order_only
+  final_if_all_prespecified_exhausted: false
+  underpowered_unblind_allowed: false
+  extension_policy_if_exhausted_below_target: Remain blinded. Start a separately versioned,
+    outcome-blind extension before collecting any further market.
+h7_definition:
+  predictor: C_recovery
+  outcome: D_shock_next
+  controls:
+  - deltaS_next
+  - log1p_sessions_recovery_to_next_peak
+  hypothesis: global beta < 0
+  interpretation: Persistent unresolved structural hysteresis encodes a refractory/adaptive
+    state associated with lower next-shock structural susceptibility.
+primary_model:
+  family: hierarchical_random_intercept_random_slope_REML
+  equation: D_z = alpha + beta*C_z + gamma*deltaS_z + delta*logage_z + u0_market +
+    u1_market*C_z + eps
+  random_effects:
+  - intercept
+  - C_recovery_z
+  primary_parameter: beta
+  alternative: less
+  alpha: 0.05
+  inference: market_jackknife_t
+  pass_rule: beta < 0 AND one-sided market-jackknife p < 0.05
+meta_analytic_robustness:
+  enabled: true
+  model: within-market partial slopes -> REML random-effects meta-analysis
+  hartung_knapp: true
+  alternative: less
+secondary_family:
+  holm_alpha: 0.05
+  endpoints:
+    nonlinear:
+      equation: D_z ~ C_z + (C_z^2-1) + deltaS_z + logage_z + market random intercept/slope(C_z)
+      parameter: beta_C2
+      alternative: two_sided
+    scar_x_shock_attenuation:
+      equation: D_z ~ C_z + deltaS_z + C_z*deltaS_z + logage_z + market random intercept/slope(C_z)
+      parameter: lambda_C_x_deltaS
+      alternative: less
+  policy: Secondary endpoints cannot rescue a failed primary H7-.
+blind:
+  mode: RSA-OAEP + AES-256-GCM encrypted market payloads
+  reveal_before_stop: false
+  underpowered_release: forbidden
+  public_status_fields_only:
+  - market
+  - eligible_pairs
+  - potential_pairs
+  - exclusion_reason_counts
+  - source_artifact_hashes
+reproducibility:
+  seed: 20260817
+  lock_source_files:
+  - h6_susceptibility.py
+  - h7_prospective.py
+  - operators.py
+  - hysteresis.py
+  - features.py
+  - data.py
+  - pipeline.py
+benchmark_preflight_resolution:
+  source_protocol_sha256: cee8a9e52201a3ad1be0cad3b623fa98ffd9bb0bd62fa4ab01b36a7c4083d644
+  available:
+    CANADA:
+      selected_benchmark: ^GSPTSE
+      attempts:
+      - ticker: ^GSPTSE
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3776
+        first: '2000-01-04'
+        last: '2015-01-09'
+      - ticker: ^GSPTSE
+        status: PASS
+        rows: 3776
+        first: '2000-01-04'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    AUSTRALIA:
+      selected_benchmark: ^AXJO
+      attempts:
+      - ticker: ^AXJO
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3793
+        first: '2000-01-04'
+        last: '2015-01-09'
+      - ticker: ^AXJO
+        status: PASS
+        rows: 3793
+        first: '2000-01-04'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    HONG_KONG:
+      selected_benchmark: ^HSI
+      attempts:
+      - ticker: ^HSI
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3706
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^HSI
+        status: PASS
+        rows: 3706
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    SOUTH_KOREA:
+      selected_benchmark: ^KS11
+      attempts:
+      - ticker: ^KS11
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3713
+        first: '2000-01-04'
+        last: '2015-01-09'
+      - ticker: ^KS11
+        status: PASS
+        rows: 3713
+        first: '2000-01-04'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    INDIA:
+      selected_benchmark: ^NSEI
+      attempts:
+      - ticker: ^NSEI
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 1785
+        first: '2007-09-17'
+        last: '2015-01-09'
+      - ticker: ^NSEI
+        status: PASS
+        rows: 1785
+        first: '2007-09-17'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    BRAZIL:
+      selected_benchmark: ^BVSP
+      attempts:
+      - ticker: ^BVSP
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3718
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^BVSP
+        status: PASS
+        rows: 3718
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    SINGAPORE:
+      selected_benchmark: ^STI
+      attempts:
+      - ticker: ^STI
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3756
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^STI
+        status: PASS
+        rows: 3756
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    TAIWAN:
+      selected_benchmark: ^TWII
+      attempts:
+      - ticker: ^TWII
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3710
+        first: '2000-01-04'
+        last: '2015-01-09'
+      - ticker: ^TWII
+        status: PASS
+        rows: 3710
+        first: '2000-01-04'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    INDONESIA:
+      selected_benchmark: ^JKSE
+      attempts:
+      - ticker: ^JKSE
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3655
+        first: '2000-01-04'
+        last: '2015-01-09'
+      - ticker: ^JKSE
+        status: PASS
+        rows: 3655
+        first: '2000-01-04'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    MALAYSIA:
+      selected_benchmark: ^KLSE
+      attempts:
+      - ticker: ^KLSE
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3692
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^KLSE
+        status: PASS
+        rows: 3692
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    THAILAND:
+      selected_benchmark: ^SET.BK
+      attempts:
+      - ticker: ^SET.BK
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3677
+        first: '2000-01-04'
+        last: '2015-01-09'
+      - ticker: ^SET.BK
+        status: PASS
+        rows: 3677
+        first: '2000-01-04'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    TURKEY:
+      selected_benchmark: XU100.IS
+      attempts:
+      - ticker: XU100.IS
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3758
+        first: '2000-01-04'
+        last: '2015-01-09'
+      - ticker: XU100.IS
+        status: PASS
+        rows: 3758
+        first: '2000-01-04'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    MEXICO:
+      selected_benchmark: ^MXX
+      attempts:
+      - ticker: ^MXX
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3766
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^MXX
+        status: PASS
+        rows: 3766
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    NEW_ZEALAND:
+      selected_benchmark: ^NZ50
+      attempts:
+      - ticker: ^NZ50
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 2925
+        first: '2003-01-03'
+        last: '2015-01-09'
+      - ticker: ^NZ50
+        status: PASS
+        rows: 2925
+        first: '2003-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    PHILIPPINES:
+      selected_benchmark: PSEI.PS
+      attempts:
+      - ticker: PSEI.PS
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3764
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: PSEI.PS
+        status: PASS
+        rows: 3764
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    CHINA:
+      selected_benchmark: 000001.SS
+      attempts:
+      - ticker: 000001.SS
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3628
+        first: '2000-01-04'
+        last: '2015-01-09'
+      - ticker: 000001.SS
+        status: PASS
+        rows: 3628
+        first: '2000-01-04'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    SAUDI_ARABIA:
+      selected_benchmark: ^TASI.SR
+      attempts:
+      - ticker: ^TASI.SR
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3094
+        first: '2000-01-03'
+        last: '2015-01-08'
+      - ticker: ^TASI.SR
+        status: PASS
+        rows: 3094
+        first: '2000-01-03'
+        last: '2015-01-08'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    ARGENTINA:
+      selected_benchmark: ^MERV
+      attempts:
+      - ticker: ^MERV
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3678
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^MERV
+        status: PASS
+        rows: 3678
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    CHILE:
+      selected_benchmark: ^IPSA
+      attempts:
+      - ticker: ^IPSA
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3244
+        first: '2002-01-02'
+        last: '2015-01-09'
+      - ticker: ^IPSA
+        status: PASS
+        rows: 3244
+        first: '2002-01-02'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    ISRAEL:
+      selected_benchmark: ^TA125.TA
+      attempts:
+      - ticker: ^TA125.TA
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3738
+        first: '2000-01-03'
+        last: '2015-01-08'
+      - ticker: ^TA125.TA
+        status: PASS
+        rows: 3738
+        first: '2000-01-03'
+        last: '2015-01-08'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    PAKISTAN:
+      selected_benchmark: ^KSE
+      attempts:
+      - ticker: ^KSE
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3580
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^KSE
+        status: PASS
+        rows: 3580
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    UAE:
+      selected_benchmark: DFMGI.AE
+      attempts:
+      - ticker: ^ADI
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: EMPTY
+      - ticker: ^ADI
+        path: yf.download(single,start/end)
+        attempt: 2
+        status: EMPTY
+      - ticker: ^ADI
+        path: yf.download(single,start/end)
+        attempt: 3
+        status: EMPTY
+      - ticker: ^ADI
+        path: Ticker.history(start/end)
+        attempt: 1
+        status: ERROR
+        error: 'YFTzMissingError: $^ADI: possibly delisted; no timezone found'
+      - ticker: ^ADI
+        path: Ticker.history(start/end)
+        attempt: 2
+        status: ERROR
+        error: 'YFTzMissingError: $^ADI: possibly delisted; no timezone found'
+      - ticker: ^ADI
+        path: Ticker.history(start/end)
+        attempt: 3
+        status: ERROR
+        error: 'YFTzMissingError: $^ADI: possibly delisted; no timezone found'
+      - ticker: ^ADI
+        path: Ticker.history(period=max)
+        attempt: 1
+        status: ERROR
+        error: 'YFTzMissingError: $^ADI: possibly delisted; no timezone found'
+      - ticker: ^ADI
+        path: Ticker.history(period=max)
+        attempt: 2
+        status: ERROR
+        error: 'YFTzMissingError: $^ADI: possibly delisted; no timezone found'
+      - ticker: ^ADI
+        path: Ticker.history(period=max)
+        attempt: 3
+        status: ERROR
+        error: 'YFTzMissingError: $^ADI: possibly delisted; no timezone found'
+      - ticker: ^ADI
+        status: FAIL_ALL_ACQUISITION_PATHS
+      - ticker: DFMGI.AE
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 2210
+        first: '2003-12-31'
+        last: '2015-01-08'
+      - ticker: DFMGI.AE
+        status: PASS
+        rows: 2210
+        first: '2003-12-31'
+        last: '2015-01-08'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    QATAR:
+      selected_benchmark: ^QSI
+      attempts:
+      - ticker: ^QSI
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3690
+        first: '2000-01-03'
+        last: '2014-12-17'
+      - ticker: ^QSI
+        status: PASS
+        rows: 3690
+        first: '2000-01-03'
+        last: '2014-12-17'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    SRI_LANKA:
+      selected_benchmark: ^CSE
+      attempts:
+      - ticker: ^CSE
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3505
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^CSE
+        status: PASS
+        rows: 3505
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    SWITZERLAND:
+      selected_benchmark: ^SSMI
+      attempts:
+      - ticker: ^SSMI
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3779
+        first: '2000-01-04'
+        last: '2015-01-09'
+      - ticker: ^SSMI
+        status: PASS
+        rows: 3779
+        first: '2000-01-04'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    UNITED_KINGDOM:
+      selected_benchmark: ^FTSE
+      attempts:
+      - ticker: ^FTSE
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3795
+        first: '2000-01-04'
+        last: '2015-01-09'
+      - ticker: ^FTSE
+        status: PASS
+        rows: 3795
+        first: '2000-01-04'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    GERMANY:
+      selected_benchmark: ^GDAXI
+      attempts:
+      - ticker: ^GDAXI
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3817
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^GDAXI
+        status: PASS
+        rows: 3817
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    FRANCE:
+      selected_benchmark: ^FCHI
+      attempts:
+      - ticker: ^FCHI
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3836
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^FCHI
+        status: PASS
+        rows: 3836
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    NETHERLANDS:
+      selected_benchmark: ^AEX
+      attempts:
+      - ticker: ^AEX
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3839
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^AEX
+        status: PASS
+        rows: 3839
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    SPAIN:
+      selected_benchmark: ^IBEX
+      attempts:
+      - ticker: ^IBEX
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3806
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^IBEX
+        status: PASS
+        rows: 3806
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    ITALY:
+      selected_benchmark: FTSEMIB.MI
+      attempts:
+      - ticker: FTSEMIB.MI
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3845
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: FTSEMIB.MI
+        status: PASS
+        rows: 3845
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    AUSTRIA:
+      selected_benchmark: ^ATX
+      attempts:
+      - ticker: ^ATX
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3719
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^ATX
+        status: PASS
+        rows: 3719
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    BELGIUM:
+      selected_benchmark: ^BFX
+      attempts:
+      - ticker: ^BFX
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3836
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: ^BFX
+        status: PASS
+        rows: 3836
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    IRELAND:
+      selected_benchmark: ^ISEQ
+      attempts:
+      - ticker: ^ISEQ
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3792
+        first: '2000-01-04'
+        last: '2015-01-09'
+      - ticker: ^ISEQ
+        status: PASS
+        rows: 3792
+        first: '2000-01-04'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+    GREECE:
+      selected_benchmark: GD.AT
+      attempts:
+      - ticker: GD.AT
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 3742
+        first: '2000-01-03'
+        last: '2015-01-09'
+      - ticker: GD.AT
+        status: PASS
+        rows: 3742
+        first: '2000-01-03'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+  unavailable_reserves:
+    SOUTH_AFRICA:
+      reason: benchmark_preflight_failed
+      tier: primary
+      attempts:
+      - ticker: ^J203.JO
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 740
+        first: '2012-02-08'
+        last: '2015-01-09'
+      - ticker: ^J203.JO
+        status: FAIL_COVERAGE
+        rows: 740
+        first: '2012-02-08'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+      status: UNAVAILABLE_AT_FREEZE
+    EGYPT:
+      reason: benchmark_preflight_failed
+      tier: reserve
+      attempts:
+      - ticker: ^CASE30
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: EMPTY
+      - ticker: ^CASE30
+        path: yf.download(single,start/end)
+        attempt: 2
+        status: EMPTY
+      - ticker: ^CASE30
+        path: yf.download(single,start/end)
+        attempt: 3
+        status: EMPTY
+      - ticker: ^CASE30
+        path: Ticker.history(start/end)
+        attempt: 1
+        status: ERROR
+        error: 'YFPricesMissingError: $^CASE30: possibly delisted; no price data found  (1d
+          2000-01-01 -> 2015-01-10)'
+      - ticker: ^CASE30
+        path: Ticker.history(start/end)
+        attempt: 2
+        status: ERROR
+        error: 'YFPricesMissingError: $^CASE30: possibly delisted; no price data found  (1d
+          2000-01-01 -> 2015-01-10)'
+      - ticker: ^CASE30
+        path: Ticker.history(start/end)
+        attempt: 3
+        status: ERROR
+        error: 'YFPricesMissingError: $^CASE30: possibly delisted; no price data found  (1d
+          2000-01-01 -> 2015-01-10)'
+      - ticker: ^CASE30
+        path: Ticker.history(period=max)
+        attempt: 1
+        status: ERROR
+        error: 'YFInvalidPeriodError: ^CASE30: Period ''max'' is invalid, must be
+          one of: 1d, 5d'
+      - ticker: ^CASE30
+        path: Ticker.history(period=max)
+        attempt: 2
+        status: ERROR
+        error: 'YFInvalidPeriodError: ^CASE30: Period ''max'' is invalid, must be
+          one of: 1d, 5d'
+      - ticker: ^CASE30
+        path: Ticker.history(period=max)
+        attempt: 3
+        status: ERROR
+        error: 'YFInvalidPeriodError: ^CASE30: Period ''max'' is invalid, must be
+          one of: 1d, 5d'
+      - ticker: ^CASE30
+        status: FAIL_ALL_ACQUISITION_PATHS
+      status: UNAVAILABLE_AT_FREEZE
+    VIETNAM:
+      reason: benchmark_preflight_failed
+      tier: reserve
+      attempts:
+      - ticker: ^VNINDEX.VN
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: EMPTY
+      - ticker: ^VNINDEX.VN
+        path: yf.download(single,start/end)
+        attempt: 2
+        status: EMPTY
+      - ticker: ^VNINDEX.VN
+        path: yf.download(single,start/end)
+        attempt: 3
+        status: EMPTY
+      - ticker: ^VNINDEX.VN
+        path: Ticker.history(start/end)
+        attempt: 1
+        status: ERROR
+        error: 'YFPricesMissingError: $^VNINDEX.VN: possibly delisted; no price data
+          found  (1d 2000-01-01 -> 2015-01-10)'
+      - ticker: ^VNINDEX.VN
+        path: Ticker.history(start/end)
+        attempt: 2
+        status: ERROR
+        error: 'YFPricesMissingError: $^VNINDEX.VN: possibly delisted; no price data
+          found  (1d 2000-01-01 -> 2015-01-10)'
+      - ticker: ^VNINDEX.VN
+        path: Ticker.history(start/end)
+        attempt: 3
+        status: ERROR
+        error: 'YFPricesMissingError: $^VNINDEX.VN: possibly delisted; no price data
+          found  (1d 2000-01-01 -> 2015-01-10)'
+      - ticker: ^VNINDEX.VN
+        path: Ticker.history(period=max)
+        attempt: 1
+        status: ERROR
+        error: 'YFInvalidPeriodError: ^VNINDEX.VN: Period ''max'' is invalid, must
+          be one of: 1d, 5d'
+      - ticker: ^VNINDEX.VN
+        path: Ticker.history(period=max)
+        attempt: 2
+        status: ERROR
+        error: 'YFInvalidPeriodError: ^VNINDEX.VN: Period ''max'' is invalid, must
+          be one of: 1d, 5d'
+      - ticker: ^VNINDEX.VN
+        path: Ticker.history(period=max)
+        attempt: 3
+        status: ERROR
+        error: 'YFInvalidPeriodError: ^VNINDEX.VN: Period ''max'' is invalid, must
+          be one of: 1d, 5d'
+      - ticker: ^VNINDEX.VN
+        status: FAIL_ALL_ACQUISITION_PATHS
+      status: UNAVAILABLE_AT_FREEZE
+    COLOMBIA:
+      reason: benchmark_preflight_failed
+      tier: reserve
+      attempts:
+      - ticker: ^COLCAP
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: EMPTY
+      - ticker: ^COLCAP
+        path: yf.download(single,start/end)
+        attempt: 2
+        status: EMPTY
+      - ticker: ^COLCAP
+        path: yf.download(single,start/end)
+        attempt: 3
+        status: EMPTY
+      - ticker: ^COLCAP
+        path: Ticker.history(start/end)
+        attempt: 1
+        status: ERROR
+        error: 'YFTzMissingError: $^COLCAP: possibly delisted; no timezone found'
+      - ticker: ^COLCAP
+        path: Ticker.history(start/end)
+        attempt: 2
+        status: ERROR
+        error: 'YFTzMissingError: $^COLCAP: possibly delisted; no timezone found'
+      - ticker: ^COLCAP
+        path: Ticker.history(start/end)
+        attempt: 3
+        status: ERROR
+        error: 'YFTzMissingError: $^COLCAP: possibly delisted; no timezone found'
+      - ticker: ^COLCAP
+        path: Ticker.history(period=max)
+        attempt: 1
+        status: ERROR
+        error: 'YFTzMissingError: $^COLCAP: possibly delisted; no timezone found'
+      - ticker: ^COLCAP
+        path: Ticker.history(period=max)
+        attempt: 2
+        status: ERROR
+        error: 'YFTzMissingError: $^COLCAP: possibly delisted; no timezone found'
+      - ticker: ^COLCAP
+        path: Ticker.history(period=max)
+        attempt: 3
+        status: ERROR
+        error: 'YFTzMissingError: $^COLCAP: possibly delisted; no timezone found'
+      - ticker: ^COLCAP
+        status: FAIL_ALL_ACQUISITION_PATHS
+      status: UNAVAILABLE_AT_FREEZE
+    KUWAIT:
+      reason: benchmark_preflight_failed
+      tier: reserve
+      attempts:
+      - ticker: ^BKP
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: EMPTY
+      - ticker: ^BKP
+        path: yf.download(single,start/end)
+        attempt: 2
+        status: EMPTY
+      - ticker: ^BKP
+        path: yf.download(single,start/end)
+        attempt: 3
+        status: EMPTY
+      - ticker: ^BKP
+        path: Ticker.history(start/end)
+        attempt: 1
+        status: ERROR
+        error: 'YFTzMissingError: $^BKP: possibly delisted; no timezone found'
+      - ticker: ^BKP
+        path: Ticker.history(start/end)
+        attempt: 2
+        status: ERROR
+        error: 'YFTzMissingError: $^BKP: possibly delisted; no timezone found'
+      - ticker: ^BKP
+        path: Ticker.history(start/end)
+        attempt: 3
+        status: ERROR
+        error: 'YFTzMissingError: $^BKP: possibly delisted; no timezone found'
+      - ticker: ^BKP
+        path: Ticker.history(period=max)
+        attempt: 1
+        status: ERROR
+        error: 'YFTzMissingError: $^BKP: possibly delisted; no timezone found'
+      - ticker: ^BKP
+        path: Ticker.history(period=max)
+        attempt: 2
+        status: ERROR
+        error: 'YFTzMissingError: $^BKP: possibly delisted; no timezone found'
+      - ticker: ^BKP
+        path: Ticker.history(period=max)
+        attempt: 3
+        status: ERROR
+        error: 'YFTzMissingError: $^BKP: possibly delisted; no timezone found'
+      - ticker: ^BKP
+        status: FAIL_ALL_ACQUISITION_PATHS
+      status: UNAVAILABLE_AT_FREEZE
+    PERU:
+      reason: benchmark_preflight_failed
+      tier: reserve
+      attempts:
+      - ticker: ^SPBLPGPT
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: EMPTY
+      - ticker: ^SPBLPGPT
+        path: yf.download(single,start/end)
+        attempt: 2
+        status: EMPTY
+      - ticker: ^SPBLPGPT
+        path: yf.download(single,start/end)
+        attempt: 3
+        status: EMPTY
+      - ticker: ^SPBLPGPT
+        path: Ticker.history(start/end)
+        attempt: 1
+        status: ERROR
+        error: 'YFPricesMissingError: $^SPBLPGPT: possibly delisted; no price data
+          found  (1d 2000-01-01 -> 2015-01-10)'
+      - ticker: ^SPBLPGPT
+        path: Ticker.history(start/end)
+        attempt: 2
+        status: ERROR
+        error: 'YFPricesMissingError: $^SPBLPGPT: possibly delisted; no price data
+          found  (1d 2000-01-01 -> 2015-01-10)'
+      - ticker: ^SPBLPGPT
+        path: Ticker.history(start/end)
+        attempt: 3
+        status: ERROR
+        error: 'YFPricesMissingError: $^SPBLPGPT: possibly delisted; no price data
+          found  (1d 2000-01-01 -> 2015-01-10)'
+      - ticker: ^SPBLPGPT
+        path: Ticker.history(period=max)
+        attempt: 1
+        status: EMPTY_AFTER_CLIP
+      - ticker: ^SPBLPGPT
+        path: Ticker.history(period=max)
+        attempt: 2
+        status: EMPTY_AFTER_CLIP
+      - ticker: ^SPBLPGPT
+        path: Ticker.history(period=max)
+        attempt: 3
+        status: EMPTY_AFTER_CLIP
+      - ticker: ^SPBLPGPT
+        status: FAIL_ALL_ACQUISITION_PATHS
+      status: UNAVAILABLE_AT_FREEZE
+    SWEDEN:
+      reason: benchmark_preflight_failed
+      tier: reserve
+      attempts:
+      - ticker: ^OMX
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: EMPTY
+      - ticker: ^OMX
+        path: yf.download(single,start/end)
+        attempt: 2
+        status: DATA
+        rows: 1536
+        first: '2008-11-20'
+        last: '2015-01-09'
+      - ticker: ^OMX
+        status: FAIL_COVERAGE
+        rows: 1536
+        first: '2008-11-20'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+      status: UNAVAILABLE_AT_FREEZE
+    NORWAY:
+      reason: benchmark_preflight_failed
+      tier: reserve
+      attempts:
+      - ticker: ^OSEAX
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: EMPTY
+      - ticker: ^OSEAX
+        path: yf.download(single,start/end)
+        attempt: 2
+        status: DATA
+        rows: 461
+        first: '2013-03-05'
+        last: '2015-01-09'
+      - ticker: ^OSEAX
+        status: FAIL_COVERAGE
+        rows: 461
+        first: '2013-03-05'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+      - ticker: ^OSEBX
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 447
+        first: '2013-03-05'
+        last: '2015-01-09'
+      - ticker: ^OSEBX
+        status: FAIL_COVERAGE
+        rows: 447
+        first: '2013-03-05'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+      status: UNAVAILABLE_AT_FREEZE
+    DENMARK:
+      reason: benchmark_preflight_failed
+      tier: reserve
+      attempts:
+      - ticker: ^OMXC25
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: EMPTY
+      - ticker: ^OMXC25
+        path: yf.download(single,start/end)
+        attempt: 2
+        status: EMPTY
+      - ticker: ^OMXC25
+        path: yf.download(single,start/end)
+        attempt: 3
+        status: EMPTY
+      - ticker: ^OMXC25
+        path: Ticker.history(start/end)
+        attempt: 1
+        status: ERROR
+        error: 'YFPricesMissingError: $^OMXC25: Data doesn''t exist for startDate
+          = 946702800, endDate = 1420866000'
+      - ticker: ^OMXC25
+        path: Ticker.history(start/end)
+        attempt: 2
+        status: ERROR
+        error: 'YFPricesMissingError: $^OMXC25: Data doesn''t exist for startDate
+          = 946702800, endDate = 1420866000'
+      - ticker: ^OMXC25
+        path: Ticker.history(start/end)
+        attempt: 3
+        status: ERROR
+        error: 'YFPricesMissingError: $^OMXC25: Data doesn''t exist for startDate
+          = 946702800, endDate = 1420866000'
+      - ticker: ^OMXC25
+        path: Ticker.history(period=max)
+        attempt: 1
+        status: EMPTY_AFTER_CLIP
+      - ticker: ^OMXC25
+        path: Ticker.history(period=max)
+        attempt: 2
+        status: EMPTY_AFTER_CLIP
+      - ticker: ^OMXC25
+        path: Ticker.history(period=max)
+        attempt: 3
+        status: EMPTY_AFTER_CLIP
+      - ticker: ^OMXC25
+        status: FAIL_ALL_ACQUISITION_PATHS
+      status: UNAVAILABLE_AT_FREEZE
+    FINLAND:
+      reason: benchmark_preflight_failed
+      tier: reserve
+      attempts:
+      - ticker: ^OMXH25
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 457
+        first: '2013-03-05'
+        last: '2015-01-09'
+      - ticker: ^OMXH25
+        status: FAIL_COVERAGE
+        rows: 457
+        first: '2013-03-05'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+      status: UNAVAILABLE_AT_FREEZE
+    POLAND:
+      reason: benchmark_preflight_failed
+      tier: reserve
+      attempts:
+      - ticker: ^WIG20
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: EMPTY
+      - ticker: ^WIG20
+        path: yf.download(single,start/end)
+        attempt: 2
+        status: EMPTY
+      - ticker: ^WIG20
+        path: yf.download(single,start/end)
+        attempt: 3
+        status: EMPTY
+      - ticker: ^WIG20
+        path: Ticker.history(start/end)
+        attempt: 1
+        status: ERROR
+        error: 'YFPricesMissingError: $^WIG20: possibly delisted; no price data found  (1d
+          2000-01-01 -> 2015-01-10)'
+      - ticker: ^WIG20
+        path: Ticker.history(start/end)
+        attempt: 2
+        status: ERROR
+        error: 'YFPricesMissingError: $^WIG20: possibly delisted; no price data found  (1d
+          2000-01-01 -> 2015-01-10)'
+      - ticker: ^WIG20
+        path: Ticker.history(start/end)
+        attempt: 3
+        status: ERROR
+        error: 'YFPricesMissingError: $^WIG20: possibly delisted; no price data found  (1d
+          2000-01-01 -> 2015-01-10)'
+      - ticker: ^WIG20
+        path: Ticker.history(period=max)
+        attempt: 1
+        status: ERROR
+        error: 'YFPricesMissingError: $^WIG20: possibly delisted; no price data found  (1d
+          1927-09-10 -> 2026-08-16)'
+      - ticker: ^WIG20
+        path: Ticker.history(period=max)
+        attempt: 2
+        status: ERROR
+        error: 'YFPricesMissingError: $^WIG20: possibly delisted; no price data found  (1d
+          1927-09-10 -> 2026-08-16)'
+      - ticker: ^WIG20
+        path: Ticker.history(period=max)
+        attempt: 3
+        status: ERROR
+        error: 'YFPricesMissingError: $^WIG20: possibly delisted; no price data found  (1d
+          1927-09-10 -> 2026-08-16)'
+      - ticker: ^WIG20
+        status: FAIL_ALL_ACQUISITION_PATHS
+      status: UNAVAILABLE_AT_FREEZE
+    PORTUGAL:
+      reason: benchmark_preflight_failed
+      tier: reserve
+      attempts:
+      - ticker: PSI20.LS
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: DATA
+        rows: 433
+        first: '2013-04-30'
+        last: '2015-01-09'
+      - ticker: PSI20.LS
+        status: FAIL_COVERAGE
+        rows: 433
+        first: '2013-04-30'
+        last: '2015-01-09'
+        coverage_guard:
+          minimum_rows: 1000
+          must_start_by: '2007-12-31'
+          must_end_on_or_after: '2014-12-15'
+      - ticker: ^PSI20
+        path: yf.download(single,start/end)
+        attempt: 1
+        status: EMPTY
+      - ticker: ^PSI20
+        path: yf.download(single,start/end)
+        attempt: 2
+        status: EMPTY
+      - ticker: ^PSI20
+        path: yf.download(single,start/end)
+        attempt: 3
+        status: EMPTY
+      - ticker: ^PSI20
+        path: Ticker.history(start/end)
+        attempt: 1
+        status: ERROR
+        error: 'YFPricesMissingError: $^PSI20: possibly delisted; no price data found  (1d
+          2000-01-01 -> 2015-01-10)'
+      - ticker: ^PSI20
+        path: Ticker.history(start/end)
+        attempt: 2
+        status: ERROR
+        error: 'YFPricesMissingError: $^PSI20: possibly delisted; no price data found  (1d
+          2000-01-01 -> 2015-01-10)'
+      - ticker: ^PSI20
+        path: Ticker.history(start/end)
+        attempt: 3
+        status: ERROR
+        error: 'YFPricesMissingError: $^PSI20: possibly delisted; no price data found  (1d
+          2000-01-01 -> 2015-01-10)'
+      - ticker: ^PSI20
+        path: Ticker.history(period=max)
+        attempt: 1
+        status: ERROR
+        error: 'YFPricesMissingError: $^PSI20: possibly delisted; no price data found  (1d
+          1927-09-10 -> 2026-08-16)'
+      - ticker: ^PSI20
+        path: Ticker.history(period=max)
+        attempt: 2
+        status: ERROR
+        error: 'YFPricesMissingError: $^PSI20: possibly delisted; no price data found  (1d
+          1927-09-10 -> 2026-08-16)'
+      - ticker: ^PSI20
+        path: Ticker.history(period=max)
+        attempt: 3
+        status: ERROR
+        error: 'YFPricesMissingError: $^PSI20: possibly delisted; no price data found  (1d
+          1927-09-10 -> 2026-08-16)'
+      - ticker: ^PSI20
+        status: FAIL_ALL_ACQUISITION_PATHS
+      status: UNAVAILABLE_AT_FREEZE
+  selection_rule: first pre-specified benchmark candidate satisfying the frozen coverage
+    guard
